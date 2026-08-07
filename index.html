@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GiGa Suporte — GiGa Informática Dracena</title>
+  <link rel="icon" href="./assets/icon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #050508;
+      --bg-elevated: #0a0a10;
+      --surface: rgba(18, 18, 28, 0.72);
+      --surface-solid: #12121c;
+      --border: rgba(255, 255, 255, 0.07);
+      --border-strong2: rgba(196, 30, 58, 0.35);
+      --border-g2: rgba(196, 30, 58, 0.35);
+      --text: #f4f4f8;
+      --muted: #9ca3af;
+      --muted-2: #6b7280;
+      --giga-red: #c41e3a;
+      --giga-red-bright: #e83852;
+      --giga-red-glow: rgba(196, 30, 58, 0.28);
+      --accent-cyan: #66e3ff;
+      --accent-green: #48e38b;
+      --accent-gold: #e8a800;
+      --nav-w: 300px;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --shadow-xl: 0 32px 100px rgba(0, 0, 0, 0.55);
+      --glass: blur(20px) saturate(140%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 50% at 15% -5%, var(--giga-red-glow), transparent 50%),
+        radial-gradient(ellipse 60% 40% at 85% 10%, rgba(102, 227, 255, 0.07), transparent 45%),
+        radial-gradient(ellipse 50% 30% at 50% 100%, rgba(196, 30, 58, 0.12), transparent 50%),
+        var(--bg);
+    }
+
+    .ambient::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    .layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: var(--nav-w) 1fr;
+      min-height: 100vh;
+    }
+
+    /* ── Sidebar ── */
+    nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 1.25rem 1rem 2rem;
+      border-right: 1px solid var(--border);
+      background: rgba(5, 5, 8, 0.88);
+      backdrop-filter: var(--glass);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .brand {
+      padding: 0.25rem 0.5rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 16px var(--giga-red-glow));
+    }
+
+    .brand-empresa {
+      margin: 0;
+      font-family: "Syne", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fff 0%, #d1d5db 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-produto {
+      margin: 0.15rem 0 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--giga-red-bright);
+    }
+
+    .brand-tag {
+      display: inline-block;
+      margin-top: 0.65rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong2);
+      color: var(--giga-red-bright);
+      background: rgba(196, 30, 58, 0.08);
+    }
+
+    .nav-group-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+      padding: 0.85rem 0.75rem 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .nav-group-label:first-of-type { margin-top: 0; }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.18s ease;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    nav a.active {
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(196, 30, 58, 0.14), rgba(196, 30, 58, 0.04));
+      border-color: var(--border-strong2);
+    }
+
+    nav a .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--giga-red);
+      opacity: 0;
+      transition: opacity 0.18s;
+    }
+
+    nav a.active .dot { opacity: 1; }
+
+    /* ── Main ── */
+    main {
+      padding: 0 clamp(1.5rem, 5vw, 4rem) 5rem;
+      max-width: 1120px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      padding: 3.5rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -2rem;
+      right: -2rem;
+      width: 280px;
+      height: 280px;
+      background: url("./assets/logo.png") center/contain no-repeat;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .hero-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 24px var(--giga-red-glow));
+    }
+
+    .hero-empresa {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-produto {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--giga-red-bright);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent-cyan), transparent);
+    }
+
+    .hero h1 {
+      margin: 1rem 0 1.1rem;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.6rem, 5.5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      max-width: 16ch;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--giga-red-bright);
+    }
+
+    .hero-lead {
+      max-width: 38rem;
+      font-size: 1.08rem;
+      color: #c4cad4;
+      margin: 0 0 2rem;
+    }
+
+    .hero-lead strong { color: #fff; font-weight: 600; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn--primary {
+      color: #fff;
+      background: linear-gradient(145deg, var(--giga-red-bright), var(--giga-red));
+      box-shadow: 0 8px 32px var(--giga-red-glow);
+    }
+
+    .btn--primary:hover { transform: translateY(-1px); }
+
+    #btn-iniciar-slides {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn--ghost {
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn--ghost:hover { border-color: rgba(255, 255, 255, 0.15); }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .kpi {
+      padding: 1.35rem 1.4rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: var(--glass);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--giga-red), transparent);
+    }
+
+    .kpi-num {
+      font-family: "Syne", sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--giga-red-bright);
+      margin-bottom: 0.4rem;
+    }
+
+    .kpi-title {
+      margin: 0 0 0.35rem;
+      font-family: "Syne", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .kpi p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* ── Sections ── */
+    section {
+      scroll-margin-top: 2rem;
+      padding-top: 3.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-num {
+      flex-shrink: 0;
+      font-family: "Syne", sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(180deg, rgba(196, 30, 58, 0.5), rgba(196, 30, 58, 0.08));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-meta {
+      flex: 1;
+      padding-top: 0.35rem;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-tag--dir { color: var(--accent-cyan); }
+    .section-tag--eq { color: var(--accent-green); }
+    .section-tag--both { color: var(--accent-gold); }
+
+    h2 {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.12;
+    }
+
+    .section-intro {
+      max-width: 44rem;
+      color: var(--muted);
+      margin: 0.85rem 0 0;
+      font-size: 0.98rem;
+    }
+
+    /* ── Timeline (passo a passo) ── */
+    .timeline {
+      position: relative;
+      margin-top: 2rem;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--giga-red), rgba(196, 30, 58, 0.1));
+    }
+
+    .step {
+      position: relative;
+      margin-bottom: 1.5rem;
+      padding: 1.35rem 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: var(--glass);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .step:hover {
+      border-color: var(--border-strong2);
+      transform: translateX(4px);
+    }
+
+    .step::before {
+      content: attr(data-step);
+      position: absolute;
+      left: -2rem;
+      top: 1.35rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: "Syne", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(145deg, var(--giga-red-bright), var(--giga-red));
+      box-shadow: 0 4px 16px var(--giga-red-glow);
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    .step-role {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-role--cliente { background: rgba(102, 227, 255, 0.12); color: var(--accent-cyan); }
+    .step-role--servidor { background: rgba(183, 155, 255, 0.12); color: #b79bff; }
+    .step-role--tecnico { background: rgba(72, 227, 139, 0.12); color: var(--accent-green); }
+    .step-role--agente { background: rgba(232, 168, 0, 0.12); color: var(--accent-gold); }
+
+    .step h3 {
+      margin: 0 0 0.4rem;
+      font-family: "Syne", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .step-detail {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted-2);
+    }
+
+    /* ── Cards grid ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      padding: 1.35rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: var(--glass);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 0.85rem;
+      background: rgba(196, 30, 58, 0.12);
+      border: 1px solid var(--border-strong2);
+    }
+
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-family: "Syne", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* ── Diagram ── */
+    .diagram {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.97);
+      overflow-x: auto;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .diagram .mermaid { display: flex; justify-content: center; }
+
+    /* ── Compare ── */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .compare-box {
+      padding: 1.35rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .compare-box--before {
+      background: rgba(255, 107, 107, 0.04);
+      border-color: rgba(255, 107, 107, 0.2);
+    }
+
+    .compare-box--after {
+      background: rgba(72, 227, 139, 0.04);
+      border-color: rgba(72, 227, 139, 0.2);
+    }
+
+    .compare-box h3 {
+      margin: 0 0 0.65rem;
+      font-family: "Syne", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .compare-box ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* ── FAQ (equipe) ── */
+    .faq-list {
+      margin-top: 1.5rem;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .faq-item {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: var(--glass);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .faq-item[open] {
+      border-color: var(--border-strong2);
+    }
+
+    .faq-item summary {
+      padding: 1.1rem 1.35rem;
+      cursor: pointer;
+      list-style: none;
+      font-family: "Syne", sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--giga-red-bright);
+      border: 1px solid var(--border-strong2);
+      background: rgba(196, 30, 58, 0.08);
+      transition: transform 0.2s;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      padding: 0 1.35rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 0;
+      padding-top: 1rem;
+    }
+
+    .faq-body strong { color: var(--text); }
+
+    /* ── Quote / pitch ── */
+    .pitch-box {
+      margin-top: 1.5rem;
+      padding: 2rem 2.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong2);
+      background:
+        linear-gradient(135deg, rgba(196, 30, 58, 0.1) 0%, transparent 50%),
+        var(--surface);
+      backdrop-filter: var(--glass);
+      position: relative;
+    }
+
+    .pitch-box::before {
+      content: "\201C";
+      position: absolute;
+      top: 0.5rem;
+      left: 1.25rem;
+      font-family: "Instrument Serif", serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--giga-red);
+      opacity: 0.25;
+    }
+
+    .pitch-text {
+      position: relative;
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .pitch-cite {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .pitch-cite img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    /* ── Pills ── */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .pill {
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1;
+    }
+
+    .pill--red { border-color: var(--border-strong2); color: var(--giga-red-bright); }
+    .pill--cyan { border-color: rgba(102, 227, 255, 0.3); color: var(--accent-cyan); }
+    .pill--green { border-color: rgba(72, 227, 139, 0.3); color: var(--accent-green); }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 5rem;
+      padding: 2rem 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .footer-brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      opacity: 0.9;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-family: "Syne", sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .footer-brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-meta {
+      font-size: 0.78rem;
+      color: var(--muted-2);
+      text-align: right;
+    }
+
+    /* ── Tabs for step flows ── */
+    .flow-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .flow-tab {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .flow-tab:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+
+    .flow-tab.active {
+      color: #fff;
+      border-color: var(--border-strong2);
+      background: linear-gradient(145deg, rgba(196,30,58,0.2), rgba(196,30,58,0.06));
+    }
+
+    .flow-panel { display: none; }
+    .flow-panel.active { display: block; }
+
+    /* ── Modo apresentação (slides) ── */
+    .slides-toggle {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong2);
+      background: linear-gradient(145deg, rgba(196, 30, 58, 0.25), rgba(18, 18, 28, 0.95));
+      backdrop-filter: var(--glass);
+      color: #fff;
+      font-family: "Syne", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .slides-toggle:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 48px var(--giga-red-glow);
+    }
+
+    .slides-deck {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    body.slides-mode { overflow: hidden; }
+    body.slides-mode .ambient { z-index: 199; }
+    body.slides-mode .layout { display: none; }
+    body.slides-mode .slides-toggle { display: none; }
+    body.slides-mode .slides-deck { display: flex; }
+
+    .slides-topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 5, 8, 0.92);
+      backdrop-filter: var(--glass);
+    }
+
+    .slides-topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .slides-topbar-brand img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .slides-topbar-brand span {
+      font-family: "Syne", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slides-topbar-title {
+      flex: 1;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 1rem;
+    }
+
+    .slides-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .slides-counter {
+      font-family: "Syne", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--giga-red-bright);
+      min-width: 4.5rem;
+      text-align: right;
+    }
+
+    .slides-btn-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .slides-btn-icon:hover {
+      background: rgba(196, 30, 58, 0.15);
+      border-color: var(--border-strong2);
+    }
+
+    .slides-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .slides-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .slides-track .slide-pane {
+      flex: 0 0 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 6vw, 4rem) 2rem;
+      scrollbar-width: thin;
+    }
+
+    .slides-track .slide-pane > * {
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .slides-track .slide-pane .section-head {
+      margin-bottom: 1.25rem;
+    }
+
+    .slides-track .slide-pane .hero {
+      padding-top: 1rem;
+      border-bottom: none;
+      min-height: min(100%, 720px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slides-track .slide-pane .hero-actions {
+      display: none;
+    }
+
+    .slide-fim-head {
+      margin-bottom: 2rem;
+    }
+
+    .slide-fim-head h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 2rem;
+    }
+
+    .slides-track .slide-pane footer,
+    .slides-track .slide-pane .slide-pane-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      margin-top: 1rem;
+    }
+
+    .slides-nav {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      padding: 0.85rem 1.5rem 1.1rem;
+      border-top: 1px solid var(--border);
+      background: rgba(5, 5, 8, 0.92);
+      backdrop-filter: var(--glass);
+    }
+
+    .slides-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-family: "Syne", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .slides-nav-btn:hover:not(:disabled) {
+      border-color: var(--border-strong2);
+      background: rgba(196, 30, 58, 0.12);
+    }
+
+    .slides-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slides-nav-btn--primary {
+      border-color: var(--border-strong2);
+      background: linear-gradient(145deg, var(--giga-red-bright), var(--giga-red));
+      color: #fff;
+    }
+
+    .slides-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+      max-width: 420px;
+    }
+
+    .slides-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .slides-dot:hover { background: rgba(255, 255, 255, 0.35); }
+
+    .slides-dot.active {
+      background: var(--giga-red-bright);
+      transform: scale(1.25);
+    }
+
+    .slides-hint {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.72rem;
+      color: var(--muted-2);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* ── Infraestrutura / servidores ── */
+    .section-tag--infra { color: var(--accent-gold); }
+
+    .callout-banner {
+      padding: 1.15rem 1.35rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong2);
+      background: linear-gradient(135deg, rgba(72, 227, 139, 0.08), rgba(196, 30, 58, 0.06));
+      margin-bottom: 1.5rem;
+      font-size: 1.02rem;
+      color: #dbe7f7;
+    }
+
+    .callout-banner strong { color: #fff; }
+
+    .perfil-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .perfil-card {
+      position: relative;
+      padding: 1.35rem 1.25rem 1.4rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: linear-gradient(165deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      overflow: hidden;
+    }
+
+    .perfil-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--giga-red), var(--accent-cyan));
+      opacity: 0.85;
+    }
+
+    .perfil-card--interno::before { background: linear-gradient(90deg, var(--accent-green), #7ee0a8); }
+    .perfil-card--hibrido::before { background: linear-gradient(90deg, var(--accent-gold), var(--giga-red-bright)); }
+
+    .perfil-card h3 {
+      margin: 0 0 0.35rem;
+      font-family: "Syne", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .perfil-card .perfil-sigla {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 0.55rem;
+    }
+
+    .perfil-card--interno .perfil-sigla { color: var(--accent-green); }
+    .perfil-card--hibrido .perfil-sigla { color: var(--accent-gold); }
+
+    .perfil-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .perfil-card ul {
+      margin: 0.85rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .perfil-card li {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0.28rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .perfil-card li strong { color: #fff; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .perfil-grid { grid-template-columns: 1fr; }
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table th {
+      font-family: "Syne", sans-serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .data-table .ok { color: var(--accent-green); font-weight: 600; }
+    .data-table .warn { color: var(--accent-gold); font-weight: 600; }
+    .data-table .risk { color: var(--giga-red-bright); font-weight: 600; }
+
+    .prob-list { display: grid; gap: 0.85rem; margin-top: 1.25rem; }
+
+    .prob-item {
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .prob-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      font-family: "Syne", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .prob-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .prob-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--giga-red), var(--accent-green));
+    }
+
+    .prob-bar-fill--mid { background: linear-gradient(90deg, var(--giga-red), var(--accent-gold)); }
+    .prob-bar-fill--low { background: var(--giga-red-bright); }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .option-card {
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      position: relative;
+    }
+
+    .option-card--destaque {
+      border-color: var(--border-strong2);
+      background: linear-gradient(165deg, rgba(196, 30, 58, 0.1), transparent);
+    }
+
+    .option-card-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--giga-red-bright);
+      margin-bottom: 0.5rem;
+    }
+
+    .option-card h3 {
+      margin: 0 0 0.5rem;
+      font-family: "Syne", sans-serif;
+      font-size: 1rem;
+    }
+
+    .option-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      nav {
+        position: relative;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+      .nav-group-label { display: none; }
+      .kpi-row, .compare { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; gap: 0.5rem; }
+      .section-num { font-size: 2rem; }
+    }
+
+    @media print {
+      .ambient, nav, .hero-actions, .flow-tabs { display: none !important; }
+      body { background: #fff; color: #111; }
+      .flow-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="layout">
+    <nav aria-label="Navegação">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img class="brand-logo" src="./assets/logo.png" alt="Logo GiGa Informática Dracena" width="52" height="52" />
+          <div>
+            <p class="brand-empresa">GiGa Informática Dracena</p>
+            <p class="brand-produto">GiGa Suporte</p>
+          </div>
+        </div>
+        <span class="brand-tag">Material interno · 2026</span>
+      </div>
+
+      <div class="nav-group-label">Visão geral</div>
+      <ul>
+        <li><a href="#inicio"><span class="dot"></span>Início</a></li>
+        <li><a href="#valor"><span class="dot"></span>Valor estratégico</a></li>
+        <li><a href="#ecossistema"><span class="dot"></span>Ecossistema</a></li>
+      </ul>
+
+      <div class="nav-group-label">Passo a passo</div>
+      <ul>
+        <li><a href="#passo-mensagem"><span class="dot"></span>Mensagem do cliente</a></li>
+        <li><a href="#passo-chamado"><span class="dot"></span>Assumir chamado</a></li>
+        <li><a href="#passo-chamar"><span class="dot"></span>Chamar cliente</a></li>
+        <li><a href="#passo-remote"><span class="dot"></span>GiGa Remote</a></li>
+        <li><a href="#passo-emergencia"><span class="dot"></span>Emergência</a></li>
+      </ul>
+
+      <div class="nav-group-label">Diretoria</div>
+      <ul>
+        <li><a href="#arquitetura"><span class="dot"></span>Arquitetura</a></li>
+        <li><a href="#bi"><span class="dot"></span>BI gerencial</a></li>
+        <li><a href="#diretoria"><span class="dot"></span>Resultados</a></li>
+        <li><a href="#pitch"><span class="dot"></span>Pitch executivo</a></li>
+        <li><a href="#saas-multiproduto"><span class="dot"></span>SaaS · MSP · Interno</a></li>
+      </ul>
+
+      <div class="nav-group-label">Servidores · Infra</div>
+      <ul>
+        <li><a href="#infra-resumo"><span class="dot"></span>Rede OK · foco servidor</a></li>
+        <li><a href="#infra-hoje"><span class="dot"></span>Situação hoje</a></li>
+        <li><a href="#infra-arquitetura"><span class="dot"></span>Dois servidores</a></li>
+        <li><a href="#infra-probabilidades"><span class="dot"></span>Probabilidades</a></li>
+        <li><a href="#infra-opcoes"><span class="dot"></span>Opções A · B · C</a></li>
+        <li><a href="#infra-comparativo"><span class="dot"></span>Comparativo</a></li>
+        <li><a href="#infra-decisao"><span class="dot"></span>Decisão e FAQ</a></li>
+      </ul>
+
+      <div class="nav-group-label">Equipe técnica</div>
+      <ul>
+        <li><a href="#socket"><span class="dot"></span>Socket explicado</a></li>
+        <li><a href="#duvidas"><span class="dot"></span>Tire suas dúvidas</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- ═══ HERO ═══ -->
+      <header class="hero" id="inicio">
+        <div class="hero-brand-row">
+          <img class="hero-logo" src="./assets/logo.png" alt="GiGa Informática Dracena" width="72" height="72" />
+          <div>
+            <div class="hero-empresa">GiGa Informática Dracena</div>
+            <div class="hero-produto">GiGa Suporte</div>
+          </div>
+        </div>
+        <div class="hero-eyebrow">Plataforma corporativa · Tempo real</div>
+        <h1>Atendimento que <em>não espera</em> atualizar a tela</h1>
+        <p class="hero-lead">
+          O <strong>GiGa Suporte</strong>, desenvolvido pela <strong>GiGa Informática Dracena</strong>,
+          conecta solicitantes, equipe técnica e PCs monitorados em uma operação integrada —
+          chat, fila, histórico, alertas, reuniões, acesso remoto e indicadores gerenciais,
+          tudo sincronizado no servidor central. Como SaaS, o mesmo motor serve
+          <strong>MSP</strong>, <strong>Interno</strong> e <strong>Híbrido</strong>.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn--primary" id="btn-iniciar-slides">Iniciar apresentação</button>
+          <a class="btn btn--ghost" href="#passo-mensagem">Ver passo a passo</a>
+          <a class="btn btn--ghost" href="#saas-multiproduto">SaaS multi-produto</a>
+          <a class="btn btn--ghost" href="#infra-resumo">Servidores e capacidade</a>
+          <a class="btn btn--ghost" href="#duvidas">Dúvidas da equipe</a>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-num">01 · Velocidade</div>
+            <h3 class="kpi-title">Tempo real no painel</h3>
+            <p>Atualização automática via Socket — sem F5, sem ligação interna para avisar colega.</p>
+          </div>
+          <div class="kpi">
+            <div class="kpi-num">02 · Controle</div>
+            <h3 class="kpi-title">Operação organizada</h3>
+            <p>Fila visível, responsável definido, histórico centralizado por chamado e auditoria remote.</p>
+          </div>
+          <div class="kpi">
+            <div class="kpi-num">03 · Escala</div>
+            <h3 class="kpi-title">Ecossistema completo</h3>
+            <p>Chat, GiGa Remote, Meet, agente desktop, BI e SaaS multi-produto (MSP · Interno · Híbrido) — tudo na mesma plataforma GiGa.</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ═══ VALOR ═══ -->
+      <section id="valor">
+        <div class="section-head">
+          <div class="section-num">01</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--dir">Diretoria</div>
+            <h2>Do improviso à operação de alto padrão</h2>
+            <p class="section-intro">
+              Antes, o atendimento dependia de mensagens soltas, atualização manual e avisos por telefone.
+              Com o GiGa Suporte, cada evento passa pelo servidor, é registrado e chega na hora certa para quem precisa agir.
+            </p>
+          </div>
+        </div>
+        <div class="compare">
+          <div class="compare-box compare-box--before">
+            <h3>Modelo anterior</h3>
+            <ul>
+              <li>Atualizar tela para ver novidade</li>
+              <li>Contexto espalhado entre pessoas</li>
+              <li>Remote e chat desconectados</li>
+              <li>Sem visibilidade gerencial</li>
+            </ul>
+          </div>
+          <div class="compare-box compare-box--after">
+            <h3>GiGa Suporte</h3>
+            <ul>
+              <li>Tempo real no painel técnico</li>
+              <li>Fila e histórico centralizados</li>
+              <li>Remote, meet e chat integrados</li>
+              <li>BI exportável para a diretoria</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ECOSSISTEMA ═══ -->
+      <section id="ecossistema">
+        <div class="section-head">
+          <div class="section-num">02</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--both">Diretoria · Equipe</div>
+            <h2>Ecossistema GiGa Suporte</h2>
+            <p class="section-intro">
+              Não é apenas um chat. É a base operacional da GiGa Informática Dracena para suporte remoto e presencial.
+            </p>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">💬</div>
+            <h3>Portal do cliente</h3>
+            <p>Conversa pelo link do ERP — mensagens, anexos e acompanhamento do atendimento.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🖥️</div>
+            <h3>Painel técnico</h3>
+            <p>Fila ao vivo, chat, assumir chamado, mensagens rápidas e chat interno da equipe.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📡</div>
+            <h3>GiGa Suporte Agente</h3>
+            <p>Programa no PC do cliente: presença online, notificações e base para o remote.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🖱️</div>
+            <h3>GiGa Remote</h3>
+            <p>Ver e controlar a tela com consentimento, captura, clipboard e auditoria completa.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📹</div>
+            <h3>GiGa Meet</h3>
+            <p>Vídeo dentro do chamado, sala interna ou convite por link — sem sair do fluxo.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📊</div>
+            <h3>BI gerencial</h3>
+            <p>Volume, tempo de resposta, equipe e métricas do GiGa Remote para a diretoria.</p>
+          </article>
+        </div>
+        <div class="pill-row">
+          <span class="pill pill--red">GiGa Informática Dracena</span>
+          <span class="pill pill--cyan">Socket.IO · tempo real</span>
+          <span class="pill pill--green">MongoDB · histórico seguro</span>
+        </div>
+      </section>
+
+      <!-- ═══ PASSO A PASSO: MENSAGEM ═══ -->
+      <section id="passo-mensagem">
+        <div class="section-head">
+          <div class="section-num">03</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--both">Passo a passo</div>
+            <h2>Quando o cliente envia uma mensagem</h2>
+            <p class="section-intro">
+              Este é o fluxo mais comum do sistema — acontece dezenas de vezes por dia.
+              Cada passo é automático; ninguém precisa avisar ninguém manualmente.
+            </p>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="step" data-step="1">
+            <span class="step-role step-role--cliente">Cliente</span>
+            <h3>Abre o portal e envia mensagem</h3>
+            <p>O cliente acessa o link do ERP e digita no chat. Pode anexar arquivos se precisar.</p>
+            <div class="step-detail">O navegador envia a mensagem para o servidor GiGa Suporte via API HTTP.</div>
+          </article>
+          <article class="step" data-step="2">
+            <span class="step-role step-role--servidor">Servidor</span>
+            <h3>Valida e salva no banco</h3>
+            <p>O backend confere permissões, grava a mensagem no MongoDB e associa ao chamado correto.</p>
+            <div class="step-detail">Primeiro salva, depois avisa - a conversa nunca se perde.</div>
+          </article>
+          <article class="step" data-step="3">
+            <span class="step-role step-role--servidor">Servidor</span>
+            <h3>Dispara evento pelo Socket</h3>
+            <p>O servidor avisa instantaneamente todos os painéis técnicos conectados naquele chamado ou fila.</p>
+            <div class="step-detail">É como uma linha telefônica sempre aberta entre painel e servidor.</div>
+          </article>
+          <article class="step" data-step="4">
+            <span class="step-role step-role--tecnico">Técnico</span>
+            <h3>Painel atualiza sozinho</h3>
+            <p>A mensagem aparece no chat sem F5. A fila também se atualiza se for chamado novo.</p>
+            <div class="step-detail">Quem está com o painel aberto vê tudo ao vivo.</div>
+          </article>
+          <article class="step" data-step="5">
+            <span class="step-role step-role--tecnico">Técnico</span>
+            <h3>Fora do painel? Entra a notificação</h3>
+            <p>Se ninguém estiver acompanhando, o sistema envia PWA, Telegram ou e-mail configurado.</p>
+            <div class="step-detail">Socket = operação ao vivo. Notificação = campainha externa.</div>
+          </article>
+        </div>
+        <div class="diagram">
+          <pre class="mermaid">
+sequenceDiagram
+  participant C as Cliente
+  participant S as Servidor GiGa
+  participant B as MongoDB
+  participant T as Painel tecnico
+  participant N as PWA Telegram Email
+  C->>S: Envia mensagem
+  S->>B: Salva no historico
+  S->>T: Evento Socket
+  T->>T: Atualiza tela automaticamente
+  alt Tecnico fora do painel
+    S->>N: Notificacao externa
+  end
+          </pre>
+        </div>
+      </section>
+
+      <!-- ═══ PASSO A PASSO: CHAMADO ═══ -->
+      <section id="passo-chamado">
+        <div class="section-head">
+          <div class="section-num">04</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--both">Passo a passo</div>
+            <h2>Do chamado na fila ao atendimento</h2>
+            <p class="section-intro">
+              Quando o cliente abre uma conversa, o chamado entra na fila. Um técnico assume e vira responsável — todos veem a mudança na hora.
+            </p>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="step" data-step="1">
+            <span class="step-role step-role--cliente">Cliente</span>
+            <h3>Abre conversa no portal</h3>
+            <p>Pelo link do ERP, o cliente inicia o atendimento. O sistema cria um ticket automaticamente.</p>
+          </article>
+          <article class="step" data-step="2">
+            <span class="step-role step-role--servidor">Servidor</span>
+            <h3>Chamado entra na fila</h3>
+            <p>O ticket aparece na fila de todos os técnicos conectados, respeitando horário e regras da empresa.</p>
+          </article>
+          <article class="step" data-step="3">
+            <span class="step-role step-role--tecnico">Técnico</span>
+            <h3>Clica em assumir</h3>
+            <p>O técnico toma posse do chamado. Os demais painéis recebem a atualização pelo Socket.</p>
+          </article>
+          <article class="step" data-step="4">
+            <span class="step-role step-role--servidor">Servidor</span>
+            <h3>Responsável registrado</h3>
+            <p>O sistema marca quem está atendendo. Histórico, mensagens e ações ficam vinculados ao ticket.</p>
+          </article>
+          <article class="step" data-step="5">
+            <span class="step-role step-role--tecnico">Técnico</span>
+            <h3>Atendimento completo</h3>
+            <p>Chat, anexos, GiGa Remote, Meet — tudo dentro do mesmo chamado, com registro para consulta futura.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══ PASSO A PASSO: CHAMAR CLIENTE ═══ -->
+      <section id="passo-chamar">
+        <div class="section-head">
+          <div class="section-num">05</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--eq">Equipe técnica</div>
+            <h2>Chamar cliente pelo agente</h2>
+            <p class="section-intro">
+              No painel, o botão <strong>Chamar cliente</strong> lista terminais com agente online.
+              Cada terminal oferece duas ações distintas — entenda a diferença.
+            </p>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="step" data-step="1">
+            <span class="step-role step-role--tecnico">Técnico</span>
+            <h3>Abre "Chamar cliente" no painel</h3>
+            <p>O sistema lista apenas terminais com o GiGa Suporte Agente conectado e online.</p>
+          </article>
+          <article class="step" data-step="2">
+            <span class="step-role step-role--tecnico">Técnico</span>
+            <h3>Escolhe a ação por terminal</h3>
+            <p><strong>Chamar</strong> — abre conversa no PC do cliente e cria chamado.<br />
+               <strong>GiGa Remote</strong> — conecta direto no terminal, sem criar ticket.</p>
+          </article>
+          <article class="step" data-step="3">
+            <span class="step-role step-role--agente">Agente</span>
+            <h3>Agente recebe o comando</h3>
+            <p>O agente no PC do cliente recebe via Socket: abrir portal ou preparar sessão remote.</p>
+          </article>
+          <article class="step" data-step="4">
+            <span class="step-role step-role--cliente">Cliente</span>
+            <h3>Cliente é notificado</h3>
+            <p>Notificação Windows avisa que o técnico está chamando ou que uma sessão remote vai iniciar.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══ PASSO A PASSO: REMOTE ═══ -->
+      <section id="passo-remote">
+        <div class="section-head">
+          <div class="section-num">06</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--both">Passo a passo</div>
+            <h2>Como funciona o GiGa Remote</h2>
+            <p class="section-intro">
+              Acesso remoto seguro via WebRTC. O cliente sempre autoriza antes da sessão.
+              Funciona dentro de um chamado ou direto pelo terminal online.
+            </p>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="step" data-step="1">
+            <span class="step-role step-role--tecnico">Técnico</span>
+            <h3>Inicia GiGa Remote</h3>
+            <p>Pelo ticket ou pelo modal Chamar cliente → GiGa Remote no terminal desejado.</p>
+          </article>
+          <article class="step" data-step="2">
+            <span class="step-role step-role--servidor">Servidor</span>
+            <h3>Sinalização WebRTC</h3>
+            <p>O servidor coordena a conexão peer-to-peer entre painel técnico e agente no PC do cliente.</p>
+          </article>
+          <article class="step" data-step="3">
+            <span class="step-role step-role--agente">Agente</span>
+            <h3>Banner de consentimento</h3>
+            <p>O cliente vê aviso claro na tela e autoriza (ou recusa) a sessão remota.</p>
+          </article>
+          <article class="step" data-step="4">
+            <span class="step-role step-role--tecnico">Técnico</span>
+            <h3>Sessão ativa</h3>
+            <p>Vê e controla a tela, captura imagem, usa clipboard, alterna qualidade de vídeo.</p>
+          </article>
+          <article class="step" data-step="5">
+            <span class="step-role step-role--servidor">Servidor</span>
+            <h3>Auditoria e encerramento</h3>
+            <p>Sessão registrada no log de auditoria. Histórico disponível no ticket e no BI gerencial.</p>
+          </article>
+        </div>
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart LR
+  T["Tecnico<br/>inicia remote"] --> S["Servidor<br/>sinalizacao WebRTC"]
+  S --> A["Agente PC cliente"]
+  A --> C["Consentimento<br/>do cliente"]
+  C --> R["Sessao ativa<br/>video controle captura"]
+  R --> L["Auditoria<br/>e historico"]
+  classDef eq fill:#dcfce7,stroke:#16a34a,color:#111827
+  classDef sv fill:#ede9fe,stroke:#7c3aed,color:#111827
+  classDef cl fill:#dbeafe,stroke:#2563eb,color:#111827
+  class T eq
+  class S sv
+  class A,C,R,L cl
+          </pre>
+        </div>
+        <div class="pill-row">
+          <span class="pill pill--red">Consentimento obrigatório</span>
+          <span class="pill pill--cyan">WebRTC peer-to-peer</span>
+          <span class="pill pill--green">Auditoria completa</span>
+        </div>
+      </section>
+
+      <!-- ═══ PASSO A PASSO: EMERGÊNCIA ═══ -->
+      <section id="passo-emergencia">
+        <div class="section-head">
+          <div class="section-num">07</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--dir">Passo a passo · Diretoria</div>
+            <h2>Rota de emergência</h2>
+            <p class="section-intro">
+              Fora do horário, o cliente vê o expediente. Se optar por emergência, o acionamento vai direto ao plantonista — não para toda a equipe.
+            </p>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="step" data-step="1">
+            <span class="step-role step-role--cliente">Cliente</span>
+            <h3>Tenta contato fora do horário</h3>
+            <p>O portal exibe o horário de atendimento configurado para aquela empresa.</p>
+          </article>
+          <article class="step" data-step="2">
+            <span class="step-role step-role--cliente">Cliente</span>
+            <h3>Escolhe emergência</h3>
+            <p>Informa descrição do problema e telefone ou contato para retorno.</p>
+          </article>
+          <article class="step" data-step="3">
+            <span class="step-role step-role--servidor">Servidor</span>
+            <h3>Cria chamado emergencial</h3>
+            <p>Registra o ticket e aciona o plantonista configurado via PWA, Telegram ou e-mail.</p>
+          </article>
+          <article class="step" data-step="4">
+            <span class="step-role step-role--tecnico">Plantonista</span>
+            <h3>Retorna para a empresa</h3>
+            <p>O chamado também aparece na fila para controle, mas o alerta principal vai só ao plantonista.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══ ARQUITETURA ═══ -->
+      <section id="arquitetura">
+        <div class="section-head">
+          <div class="section-num">08</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--dir">Diretoria</div>
+            <h2>Arquitetura centralizada</h2>
+            <p class="section-intro">
+              O servidor GiGa Suporte é o centro: recebe ações, persiste no MongoDB e distribui eventos.
+            </p>
+          </div>
+        </div>
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart TB
+  subgraph CL["Cliente"]
+    P["Portal web<br/>chamado e chat"]
+    AG["GiGa Suporte Agente<br/>PC do cliente"]
+  end
+  subgraph SV["Servidor GiGa Suporte"]
+    API["API HTTP<br/>validacao e persistencia"]
+    SK["Socket<br/>tempo real"]
+    RG["Regras<br/>fila horario emergencia"]
+  end
+  subgraph DB["Dados"]
+    MG["MongoDB<br/>historico e auditoria"]
+  end
+  subgraph EQ["Equipe tecnica"]
+    PN["Painel tecnico<br/>fila chat remote meet"]
+    AL["PWA Telegram Email"]
+  end
+  P --> API
+  AG --> SK
+  API --> MG
+  API --> RG
+  RG --> SK
+  SK --> PN
+  SK --> AG
+  RG --> AL
+  AL --> PN
+  PN --> API
+  PN <--> SK
+  classDef cliente fill:#e0f2fe,stroke:#0369a1,color:#0f172a
+  classDef servidor fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef dados fill:#fef9c3,stroke:#a16207,color:#0f172a
+  classDef equipe fill:#dcfce7,stroke:#15803d,color:#0f172a
+  class P,AG cliente
+  class API,SK,RG servidor
+  class MG dados
+  class PN,AL equipe
+          </pre>
+        </div>
+      </section>
+
+      <!-- ═══ BI ═══ -->
+      <section id="bi">
+        <div class="section-head">
+          <div class="section-num">09</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--dir">Diretoria</div>
+            <h2>BI gerencial</h2>
+            <p class="section-intro">
+              Painel administrativo com indicadores exportáveis e imprimíveis — volume, resposta, equipe e aba dedicada ao GiGa Remote.
+            </p>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">📈</div>
+            <h3>Visão geral</h3>
+            <p>Volume, tendências e comparativo entre períodos.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">👥</div>
+            <h3>Equipe e clientes</h3>
+            <p>Quem atende mais, quem chama mais, motivos de chamada.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🖱️</div>
+            <h3>GiGa Remote</h3>
+            <p>Sessões, duração e uso do remote como ferramenta operacional.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══ DIRETORIA ═══ -->
+      <section id="diretoria">
+        <div class="section-head">
+          <div class="section-num">10</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--dir">Diretoria</div>
+            <h2>O que a diretoria ganha</h2>
+            <p class="section-intro">Menos ruído, mais rastreabilidade e ferramentas modernas — tudo sob a marca GiGa Informática Dracena.</p>
+          </div>
+        </div>
+        <div class="diagram">
+          <pre class="mermaid">
+mindmap
+  root((GiGa Suporte))
+    Atendimento rapido
+      tempo real no painel
+      remote integrado
+      meet no fluxo
+    Controle operacional
+      fila e responsavel
+      historico por chamado
+      agente online visivel
+    Qualidade
+      padrao de atendimento
+      auditoria remote
+      consentimento cliente
+    Gestao
+      BI exportavel
+      metas e comparativos
+      plantao emergencial
+          </pre>
+        </div>
+      </section>
+
+      <!-- ═══ PITCH ═══ -->
+      <section id="pitch">
+        <div class="section-head">
+          <div class="section-num">11</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--dir">Diretoria</div>
+            <h2>Pitch executivo · 30 segundos</h2>
+          </div>
+        </div>
+        <div class="pitch-box">
+          <p class="pitch-text">
+            O GiGa Suporte, da GiGa Informática Dracena, conecta solicitante, servidor e equipe em tempo real.
+            Abre conversa pelo portal, pelo agente no PC ou entre colegas (perfil Interno/Híbrido);
+            o servidor salva tudo e o painel recebe atualizações automáticas.
+            Quando precisa, o técnico usa GiGa Remote ou Meet — sempre com consentimento e registro.
+            Se ninguém estiver no painel, entram PWA, Telegram e e-mail. Emergência aciona o plantonista.
+            A diretoria acompanha volume, tempo de resposta e uso do remote no BI.
+            Como SaaS, a GiGa vende o mesmo motor em três perfis: <strong>MSP</strong>, <strong>Interno</strong> e <strong>Híbrido</strong>.
+          </p>
+          <div class="pitch-cite">
+            <img src="./assets/logo.png" alt="" width="36" height="36" />
+            <div>
+              <strong>GiGa Informática Dracena</strong><br />
+              CNPJ 05.071.810/0001-52 · GiGa Suporte
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ SAAS MULTI-PRODUTO ═══ -->
+      <section id="saas-multiproduto">
+        <div class="section-head">
+          <div class="section-num">12</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--dir">Diretoria · Comercial</div>
+            <h2>SaaS multi-produto · MSP · Interno · Híbrido</h2>
+            <p class="section-intro">
+              Um único motor de atendimento. Três ofertas comerciais no tenant.
+              O perfil muda <strong>quem pede ajuda</strong> e a linguagem da tela — não o código do chamado, do remoto ou do Meet.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout-banner">
+          <strong>MSP</strong> = <em>Managed Service Provider</em> (prestador de serviços gerenciados de TI).
+          No SuporteGiGa é o perfil clássico: a organização compradora atende <strong>clientes externos</strong>
+          (lojas, contratos, filiais). Default das orgs novas e antigas.
+        </div>
+
+        <div class="perfil-grid" aria-label="Perfis de atendimento">
+          <article class="perfil-card">
+            <span class="perfil-sigla">Perfil padrão</span>
+            <h3>MSP</h3>
+            <p>Atendo meus clientes como a GiGa atende os dela.</p>
+            <ul>
+              <li><strong>Quem pede:</strong> cliente / loja / contrato</li>
+              <li><strong>Entrada:</strong> portal público</li>
+              <li><strong>Chamar:</strong> cliente no agente</li>
+            </ul>
+          </article>
+          <article class="perfil-card perfil-card--interno">
+            <span class="perfil-sigla">TI da empresa</span>
+            <h3>Interno</h3>
+            <p>Helpdesk + remoto entre áreas da própria empresa.</p>
+            <ul>
+              <li><strong>Quem pede:</strong> colaborador / área</li>
+              <li><strong>Entrada:</strong> painel técnico</li>
+              <li><strong>Chamar:</strong> Colegas</li>
+            </ul>
+          </article>
+          <article class="perfil-card perfil-card--hibrido">
+            <span class="perfil-sigla">Completo</span>
+            <h3>Híbrido</h3>
+            <p>Clientes externos e colegas no mesmo painel.</p>
+            <ul>
+              <li><strong>Quem pede:</strong> clientes e áreas</li>
+              <li><strong>Entrada:</strong> portal + Colegas</li>
+              <li><strong>Uso:</strong> MSP + TI interno</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Camada</th>
+                <th>Muda com o perfil?</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ticket, chat, Remote, Meet, agente</td>
+                <td class="ok">Não</td>
+                <td>Mesmo motor em todos os perfis</td>
+              </tr>
+              <tr>
+                <td>Copy da UI (“cliente” × “colega”)</td>
+                <td class="warn">Sim</td>
+                <td>Glossário por perfil no frontend</td>
+              </tr>
+              <tr>
+                <td>Isolamento por organização</td>
+                <td class="ok">Não</td>
+                <td>SaaS multi-tenant igual</td>
+              </tr>
+              <tr>
+                <td>Módulos da licença (BI, wallboard…)</td>
+                <td class="ok">Não</td>
+                <td>Add-ons ortogonais ao perfil</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cards" style="margin-top: 1.25rem;">
+          <article class="card">
+            <div class="card-icon">🎛️</div>
+            <h3>Console Master</h3>
+            <p>Em Organizações SaaS, ao criar ou editar, escolha o tipo de serviço: MSP · Interno · Híbrido.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔗</div>
+            <h3>Link certo</h3>
+            <p>MSP recebe link do portal para clientes. Interno prioriza o painel (Colegas). Híbrido usa os dois.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📘</div>
+            <h3>Doc da equipe</h3>
+            <p>Detalhe completo no repositório: <code>EXPLICACAO-SAAS-MULTIPRODUTO-PARA-EQUIPE.md</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══ INFRA: RESUMO ═══ -->
+      <section id="infra-resumo">
+        <div class="section-head">
+          <div class="section-num">13</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--infra">Servidores · Diretoria</div>
+            <h2>Rede da sede está pronta — o investimento é em servidor</h2>
+            <p class="section-intro">
+              MikroTik, banda de sobra e estrutura de rede: <strong>não é o gargalo</strong>.
+              O GiGa Suporte precisa de servidores bem dimensionados para chat, banco de dados e repasse de vídeo (GiGa Remote e Meet).
+            </p>
+          </div>
+        </div>
+        <div class="callout-banner">
+          <strong>Em uma frase para a diretoria:</strong> a rede leva o tráfego até os servidores;
+          quem processa tudo são as máquinas. Rede excelente + servidor no limite = chat funciona, muitos vídeos ao mesmo tempo podem falhar.
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">🖥️</div>
+            <h3>Servidor 1 — Aplicação</h3>
+            <p>Site, chat, fila, banco, anexos, agente. Hoje: Windows Server, i5, 16 GB RAM.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📡</div>
+            <h3>Servidor 2 — Relay de vídeo</h3>
+            <p>Repasse quando Remote/Meet não ligam direto entre cliente e técnico. Linux + coturn.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">💬</div>
+            <h3>Chat = leve</h3>
+            <p>Dezenas de técnicos no painel: o servidor Windows aguenta bem. O pico é vídeo remoto simultâneo.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══ INFRA: HOJE ═══ -->
+      <section id="infra-hoje">
+        <div class="section-head">
+          <div class="section-num">14</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--infra">Servidores</div>
+            <h2>Situação de hoje (honesta)</h2>
+            <p class="section-intro">
+              O software está em produção (agente v1.0.0, Remote, Meet). A infra precisa acompanhar o volume de uso.
+            </p>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Hoje</th>
+                <th>Comentário</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rede da sede</td>
+                <td class="ok">MikroTik · banda de sobra</td>
+                <td>Não precisa trocar</td>
+              </tr>
+              <tr>
+                <td>Servidor Windows</td>
+                <td class="warn">i5 · 16 GB RAM</td>
+                <td>Bom para operação moderada</td>
+              </tr>
+              <tr>
+                <td>Servidor Linux (relay)</td>
+                <td class="warn">PC comum + coturn</td>
+                <td>Limite atual: ~5 sessões de vídeo em relay ao mesmo tempo</td>
+              </tr>
+              <tr>
+                <td>GiGa Suporte</td>
+                <td class="ok">Produção</td>
+                <td>Pronto; capacidade de servidor é o próximo passo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tipo de uso</th>
+                <th>Exemplo</th>
+                <th>Peso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Técnico com painel aberto</td>
+                <td>10 pessoas na fila</td>
+                <td class="ok">Leve</td>
+              </tr>
+              <tr>
+                <td>GiGa Remote ativo</td>
+                <td>Controlar tela do cliente</td>
+                <td class="risk">Pesado no relay</td>
+              </tr>
+              <tr>
+                <td>GiGa Meet ativo</td>
+                <td>Vídeo no chamado</td>
+                <td class="warn">Moderado a pesado</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-intro" style="margin-top:1rem;">
+          <strong>Regra prática:</strong> planejar pelo pior horário — quantos Remote e Meet <em>ao mesmo tempo</em>, não só quantos técnicos logados.
+        </p>
+      </section>
+
+      <!-- ═══ INFRA: ARQUITETURA ═══ -->
+      <section id="infra-arquitetura">
+        <div class="section-head">
+          <div class="section-num">15</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--infra">Servidores</div>
+            <h2>Dois servidores, dois papéis</h2>
+            <p class="section-intro">
+              O modelo atual (Windows + Linux) está correto. O ajuste é capacidade: RAM, disco rápido e mais portas no relay.
+            </p>
+          </div>
+        </div>
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart LR
+  subgraph Sede["Sede rede OK"]
+    T["Tecnicos"]
+    C["Clientes"]
+  end
+  subgraph S1["Servidor 1 Aplicacao"]
+    APP["Chat API Banco"]
+  end
+  subgraph S2["Servidor 2 Relay"]
+    REL["Meet e GiGa Remote"]
+  end
+  T --> APP
+  C --> APP
+  T -.-> REL
+  C -.-> REL
+          </pre>
+        </div>
+        <div class="pill-row">
+          <span class="pill pill--green">Rede e MikroTik: OK</span>
+          <span class="pill pill--cyan">Software: produção v1.0.0</span>
+          <span class="pill pill--red">Relay: ampliar portas UDP</span>
+        </div>
+      </section>
+
+      <!-- ═══ INFRA: PROBABILIDADES ═══ -->
+      <section id="infra-probabilidades">
+        <div class="section-head">
+          <div class="section-num">16</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--infra">Servidores</div>
+            <h2>Probabilidade de ir bem (cenários)</h2>
+            <p class="section-intro">
+              Leitura simples para decisão: manter como está, ajustes baratos ou investir em servidores.
+            </p>
+          </div>
+        </div>
+
+        <h3 style="font-family:Syne,sans-serif;font-size:0.95rem;margin:1.5rem 0 0.75rem;color:var(--muted);">Cenário 1 — Manter tudo como está</h3>
+        <div class="prob-list">
+          <div class="prob-item">
+            <div class="prob-item-head"><span>Chat até ~15 técnicos</span><span class="ok">~90%</span></div>
+            <div class="prob-bar-track"><div class="prob-bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-item-head"><span>1–2 Remote/Meet simultâneos</span><span class="ok">~85%</span></div>
+            <div class="prob-bar-track"><div class="prob-bar-fill" style="width:85%"></div></div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-item-head"><span>3–5 Remote/Meet simultâneos</span><span class="warn">~50%</span></div>
+            <div class="prob-bar-track"><div class="prob-bar-fill prob-bar-fill--mid" style="width:50%"></div></div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-item-head"><span>6+ Remote/Meet simultâneos</span><span class="risk">~20%</span></div>
+            <div class="prob-bar-track"><div class="prob-bar-fill prob-bar-fill--low" style="width:20%"></div></div>
+          </div>
+        </div>
+
+        <h3 style="font-family:Syne,sans-serif;font-size:0.95rem;margin:2rem 0 0.75rem;color:var(--accent-green);">Cenário 2 — Ajustes baratos (recomendado primeiro)</h3>
+        <p class="section-intro">32 GB RAM + SSD NVMe no Windows · ampliar portas do coturn no Linux (MikroTik aceita faixa de portas).</p>
+        <div class="prob-list">
+          <div class="prob-item">
+            <div class="prob-item-head"><span>Operação diária / chat</span><span class="ok">~95%</span></div>
+            <div class="prob-bar-track"><div class="prob-bar-fill" style="width:95%"></div></div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-item-head"><span>Até 5 Remote/Meet simultâneos</span><span class="ok">~80%</span></div>
+            <div class="prob-bar-track"><div class="prob-bar-fill" style="width:80%"></div></div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-item-head"><span>Até 10 Remote/Meet (rede de sobra)</span><span class="warn">~70%</span></div>
+            <div class="prob-bar-track"><div class="prob-bar-fill prob-bar-fill--mid" style="width:70%"></div></div>
+          </div>
+        </div>
+
+        <h3 style="font-family:Syne,sans-serif;font-size:0.95rem;margin:2rem 0 0.75rem;color:var(--accent-cyan);">Cenário 3 — Servidores dimensionados</h3>
+        <div class="prob-list">
+          <div class="prob-item">
+            <div class="prob-item-head"><span>20+ técnicos, chat</span><span class="ok">~98%</span></div>
+            <div class="prob-bar-track"><div class="prob-bar-fill" style="width:98%"></div></div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-item-head"><span>Até 10 Remote/Meet simultâneos</span><span class="ok">~90%</span></div>
+            <div class="prob-bar-track"><div class="prob-bar-fill" style="width:90%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ INFRA: OPÇÕES ═══ -->
+      <section id="infra-opcoes">
+        <div class="section-head">
+          <div class="section-num">17</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--infra">Servidores</div>
+            <h2>Configurações de máquinas sugeridas</h2>
+            <p class="section-intro">
+              Três caminhos para apresentar à diretoria — do mais econômico ao mais confortável.
+            </p>
+          </div>
+        </div>
+        <div class="option-grid">
+          <article class="option-card option-card--destaque">
+            <span class="option-card-badge">Recomendado · curto prazo</span>
+            <h3>Opção A — Ajuste mínimo</h3>
+            <p><strong>Windows:</strong> 32 GB RAM · SSD NVMe 500 GB<br />
+               <strong>Linux:</strong> manter PC · 8 GB · coturn com ~50 portas UDP<br />
+               <strong>Pico:</strong> 2–4 Remote/Meet simultâneos · custo baixo</p>
+          </article>
+          <article class="option-card">
+            <span class="option-card-badge">Crescimento</span>
+            <h3>Opção B — Confortável</h3>
+            <p><strong>App:</strong> Ryzen 5 / i5 12ª+ · 32 GB · SSD 512 GB<br />
+               <strong>Relay:</strong> máquina dedicada · 16 GB · 100+ portas UDP<br />
+               <strong>Pico:</strong> 5–8 Remote/Meet · muito alta estabilidade</p>
+          </article>
+          <article class="option-card">
+            <span class="option-card-badge">Máxima folga</span>
+            <h3>Opção C — Tranquilo</h3>
+            <p><strong>App:</strong> Ryzen 7 / Xeon · 64 GB · 2× SSD<br />
+               <strong>Relay:</strong> dedicado · 200+ portas · 100+ Mbps upload<br />
+               <strong>Pico:</strong> 12+ sessões de vídeo simultâneas</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══ INFRA: COMPARATIVO ═══ -->
+      <section id="infra-comparativo">
+        <div class="section-head">
+          <div class="section-num">18</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--infra">Servidores</div>
+            <h2>Comparativo rápido</h2>
+            <p class="section-intro">Tabela pronta para reunião ou impressão.</p>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Critério</th>
+                <th>Hoje</th>
+                <th>Opção A</th>
+                <th>Opção B</th>
+                <th>Opção C</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Remote/Meet no pico</td>
+                <td>~2–3</td>
+                <td>~4–5</td>
+                <td>~8–10</td>
+                <td>12+</td>
+              </tr>
+              <tr>
+                <td>RAM servidor app</td>
+                <td>16 GB</td>
+                <td class="ok">32 GB</td>
+                <td class="ok">32 GB</td>
+                <td>64 GB</td>
+              </tr>
+              <tr>
+                <td>Servidor relay</td>
+                <td class="warn">Limitado</td>
+                <td>Ajustado</td>
+                <td class="ok">Dedicado</td>
+                <td class="ok">Dedicado forte</td>
+              </tr>
+              <tr>
+                <td>Prob. sem surpresa</td>
+                <td class="warn">Média</td>
+                <td class="ok">Alta</td>
+                <td class="ok">Muito alta</td>
+                <td class="ok">Muito alta</td>
+              </tr>
+              <tr>
+                <td>Custo</td>
+                <td>—</td>
+                <td class="ok">Baixo</td>
+                <td>Médio</td>
+                <td>Maior</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ INFRA: DECISÃO ═══ -->
+      <section id="infra-decisao">
+        <div class="section-head">
+          <div class="section-num">19</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--infra">Servidores · Diretoria</div>
+            <h2>Decisão sugerida e perguntas frequentes</h2>
+          </div>
+        </div>
+        <div class="callout-banner">
+          <strong>Recomendação da equipe:</strong><br />
+          1. Curto prazo: Opção A (RAM/SSD + portas no coturn) — MikroTik já permite.<br />
+          2. Médio prazo: Opção B se passar de 5 Remote simultâneos com frequência.<br />
+          3. Medir semanalmente: “quantos Remote ao mesmo tempo no pior horário”.
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>A rede boa não resolve tudo?</summary>
+            <div class="faq-body">
+              A rede entrega o tráfego. Quem processa chat, banco e vídeo são os <strong>servidores</strong>.
+              Rede excelente + servidor pequeno = chat OK; muitos vídeos ao mesmo tempo = apertado.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Um servidor só não basta?</summary>
+            <div class="faq-body">
+              Dá para concentrar tudo em uma máquina forte, mas o relay compete com o banco.
+              <strong>Dois servidores separados</strong> (aplicação + relay) é mais estável.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Precisamos de nuvem (AWS)?</summary>
+            <div class="faq-body">
+              Não é obrigatório. Com sede, MikroTik e link bons, <strong>servidores locais bem dimensionados</strong> atendem muito bem.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>O que acontece se não investirmos?</summary>
+            <div class="faq-body">
+              Remote pode travar em picos, Meet instável em redes difíceis, painel lento se RAM/disco faltarem.
+              Não é defeito do software — é infra que precisa acompanhar o uso.
+            </div>
+          </details>
+        </div>
+        <p class="section-intro" style="margin-top:1.5rem;font-size:0.85rem;">
+          Documento completo: <code>PLANEJAMENTO-SERVIDORES-INFRAESTRUTURA.md</code> na raiz do projeto.
+        </p>
+      </section>
+
+      <!-- ═══ SOCKET (EQUIPE) ═══ -->
+      <section id="socket">
+        <div class="section-head">
+          <div class="section-num">20</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--eq">Equipe técnica</div>
+            <h2>Socket explicado em linguagem simples</h2>
+            <p class="section-intro">
+              O Socket é a peça que faz o painel parecer instantâneo. Entender isso ajuda a equipe a usar o sistema com confiança.
+            </p>
+          </div>
+        </div>
+        <div class="compare">
+          <div class="compare-box">
+            <h3>Site comum (HTTP)</h3>
+            <ul>
+              <li>Navegador pergunta → servidor responde → conexão fecha</li>
+              <li>Como ligar, perguntar uma coisa e desligar</li>
+              <li>Precisa atualizar a página para ver novidade</li>
+            </ul>
+          </div>
+          <div class="compare-box compare-box--after">
+            <h3>GiGa Suporte (Socket)</h3>
+            <ul>
+              <li>Conexão fica aberta o tempo todo</li>
+              <li>Como deixar uma linha sempre ligada</li>
+              <li>Servidor empurra novidade para a tela na hora</li>
+            </ul>
+          </div>
+        </div>
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart TD
+  E["Evento: mensagem chamado ou atualizacao"] --> D{"Tecnico com<br/>painel aberto?"}
+  D -->|Sim| SK["Socket atualiza na hora"]
+  D -->|Nao| NT["PWA Telegram Email"]
+  SK --> OP["Operacao ao vivo"]
+  NT --> AT["Chamar atencao"]
+          </pre>
+        </div>
+      </section>
+
+      <!-- ═══ FAQ EQUIPE ═══ -->
+      <section id="duvidas">
+        <div class="section-head">
+          <div class="section-num">21</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--eq">Equipe técnica</div>
+            <h2>Tire suas dúvidas</h2>
+            <p class="section-intro">
+              Perguntas que a equipe faz com frequência — clique para expandir cada resposta.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Preciso atualizar a página para ver mensagem nova?</summary>
+            <div class="faq-body">
+              <strong>Não.</strong> Com o Socket conectado, a mensagem aparece automaticamente no painel.
+              Se a tela parou de atualizar, verifique a conexão de internet ou recarregue uma vez — o histórico continua salvo no banco.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Socket e notificação são a mesma coisa?</summary>
+            <div class="faq-body">
+              <strong>Não.</strong> Socket é para quem está com o painel aberto — operação ao vivo.
+              PWA, Telegram e e-mail são campainhas externas para quando ninguém está acompanhando o painel no momento.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>O Socket salva as mensagens?</summary>
+            <div class="faq-body">
+              <strong>Não.</strong> Quem salva é o backend no MongoDB. O Socket apenas entrega o aviso em tempo real.
+              Por isso, mesmo se o Socket cair, o histórico permanece intacto.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>O que acontece se a internet cair?</summary>
+            <div class="faq-body">
+              O Socket cai junto. Quando a internet volta, o sistema reconecta.
+              Como tudo fica salvo no banco, o painel recarrega fila e histórico normalmente.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Dois técnicos veem as mesmas mudanças?</summary>
+            <div class="faq-body">
+              <strong>Sim.</strong> O servidor avisa todas as telas conectadas. Quando alguém assume um chamado, todos veem que já tem responsável.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Emergência avisa todo mundo?</summary>
+            <div class="faq-body">
+              <strong>Não.</strong> O alerta externo de emergência vai para o <strong>plantonista configurado</strong>.
+              O chamado pode aparecer na fila para controle, mas o acionamento principal é direcionado.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>O que significa MSP no SaaS?</summary>
+            <div class="faq-body">
+              <strong>MSP</strong> = <em>Managed Service Provider</em> — prestador de TI que atende <strong>clientes externos</strong>
+              (lojas, contratos, filiais). É o perfil padrão no console Master.<br /><br />
+              Diferente de <strong>Interno</strong> (TI da própria empresa, fluxo Colegas no painel)
+              e <strong>Híbrido</strong> (clientes externos + áreas internas no mesmo tenant).
+              O motor (ticket, Remote, Meet) é o mesmo; muda quem pede ajuda e a linguagem da tela.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Qual a diferença entre "Chamar" e "GiGa Remote" no modal?</summary>
+            <div class="faq-body">
+              <strong>Chamar</strong> — abre conversa no PC e <strong>cria um chamado</strong> no sistema.<br />
+              <strong>GiGa Remote</strong> — conecta direto no terminal online, <strong>sem criar ticket</strong>. Ideal para resolver rápido.<br />
+              Em orgs <strong>Interno / Híbrido</strong> também existe a aba <strong>Colegas</strong> (contato entre áreas).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>O cliente precisa autorizar o GiGa Remote?</summary>
+            <div class="faq-body">
+              <strong>Sim, sempre.</strong> O agente exibe banner de consentimento antes da sessão.
+              Sem autorização, a conexão remota não inicia. Tudo fica registrado na auditoria.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Por que usar Socket em vez de só notificação?</summary>
+            <div class="faq-body">
+              Notificação chama atenção; Socket permite <strong>operar ao vivo</strong>.
+              Sem Socket, a equipe teria que atualizar a página repetidamente ou esperar consultas ao servidor — mais lento e menos profissional.
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <footer id="encerramento">
+        <div class="section-head slide-fim-head">
+          <div class="section-num">✓</div>
+          <div class="section-meta">
+            <div class="section-tag section-tag--both">GiGa Informática Dracena</div>
+            <h2>Obrigado</h2>
+            <p class="section-intro">GiGa Suporte — plataforma de atendimento em tempo real desenvolvida pela GiGa Informática Dracena.</p>
+          </div>
+        </div>
+        <div class="footer-brand">
+          <img src="./assets/logo.png" alt="GiGa" width="40" height="40" />
+          <div>
+            <strong>GiGa Informática Dracena</strong>
+            <span>CNPJ 05.071.810/0001-52</span>
+          </div>
+        </div>
+        <div class="footer-meta">
+          GiGa Suporte · Material interno<br />
+          Abra este arquivo no navegador · Atualizado 2026 · Inclui SaaS MSP · Interno · Híbrido
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" class="slides-toggle" id="btn-slides-toggle" aria-label="Iniciar modo apresentação">
+    ▶ Apresentação
+  </button>
+
+  <div class="slides-deck" id="slides-deck" aria-hidden="true" role="dialog" aria-label="Modo apresentação GiGa Suporte">
+    <div class="slides-topbar">
+      <div class="slides-topbar-brand">
+        <img src="./assets/logo.png" alt="" width="32" height="32" />
+        <span>GiGa Informática Dracena</span>
+      </div>
+      <div class="slides-topbar-title" id="slides-title">GiGa Suporte</div>
+      <div class="slides-topbar-actions">
+        <span class="slides-counter" id="slides-counter">1 / 15</span>
+        <button type="button" class="slides-btn-icon" id="slides-exit" title="Sair (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="slides-viewport">
+      <div class="slides-track" id="slides-track"></div>
+      <div class="slides-hint">← → ou Espaço · Esc para sair</div>
+    </div>
+    <div class="slides-nav">
+      <button type="button" class="slides-nav-btn" id="slides-prev" disabled>← Anterior</button>
+      <div class="slides-dots" id="slides-dots"></div>
+      <button type="button" class="slides-nav-btn slides-nav-btn--primary" id="slides-next">Próximo →</button>
+    </div>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        fontFamily: "DM Sans, system-ui, sans-serif",
+        fontSize: "14px"
+      },
+      flowchart: { curve: "basis", padding: 16 }
+    });
+
+    const links = document.querySelectorAll("nav a");
+    const sections = [...links].map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          links.forEach((a) => {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
+          });
+        });
+      },
+      { rootMargin: "-30% 0px -60% 0px" }
+    );
+    sections.forEach((s) => observer.observe(s));
+
+    /* ── Modo apresentação (slides) ── */
+    const SLIDE_IDS = [
+      "inicio", "valor", "ecossistema",
+      "passo-mensagem", "passo-chamado", "passo-chamar", "passo-remote", "passo-emergencia",
+      "arquitetura", "bi", "diretoria", "pitch", "saas-multiproduto",
+      "infra-resumo", "infra-hoje", "infra-arquitetura", "infra-probabilidades",
+      "infra-opcoes", "infra-comparativo", "infra-decisao",
+      "socket", "duvidas", "encerramento"
+    ];
+
+    const SLIDE_TITLES = {
+      inicio: "Início · GiGa Suporte",
+      valor: "Valor estratégico",
+      ecossistema: "Ecossistema",
+      "passo-mensagem": "Passo a passo · Mensagem do cliente",
+      "passo-chamado": "Passo a passo · Assumir chamado",
+      "passo-chamar": "Passo a passo · Chamar cliente",
+      "passo-remote": "Passo a passo · GiGa Remote",
+      "passo-emergencia": "Passo a passo · Emergência",
+      arquitetura: "Arquitetura do sistema",
+      bi: "BI gerencial",
+      diretoria: "Resultados para diretoria",
+      pitch: "Pitch executivo",
+      "saas-multiproduto": "SaaS · MSP · Interno · Híbrido",
+      "infra-resumo": "Servidores · Rede OK",
+      "infra-hoje": "Servidores · Situação hoje",
+      "infra-arquitetura": "Servidores · Dois papéis",
+      "infra-probabilidades": "Servidores · Probabilidades",
+      "infra-opcoes": "Servidores · Opções A B C",
+      "infra-comparativo": "Servidores · Comparativo",
+      "infra-decisao": "Servidores · Decisão",
+      socket: "Socket explicado",
+      duvidas: "Tire suas dúvidas",
+      encerramento: "GiGa Informática Dracena"
+    };
+
+    const slidesDeck = document.getElementById("slides-deck");
+    const slidesTrack = document.getElementById("slides-track");
+    const slidesTitle = document.getElementById("slides-title");
+    const slidesCounter = document.getElementById("slides-counter");
+    const slidesDots = document.getElementById("slides-dots");
+    const btnPrev = document.getElementById("slides-prev");
+    const btnNext = document.getElementById("slides-next");
+    const btnExit = document.getElementById("slides-exit");
+    const btnToggle = document.getElementById("btn-slides-toggle");
+    const btnIniciar = document.getElementById("btn-iniciar-slides");
+
+    let slideIndex = 0;
+    let slideClones = [];
+
+    function buildSlides() {
+      slidesTrack.innerHTML = "";
+      slidesDots.innerHTML = "";
+      slideClones = [];
+
+      SLIDE_IDS.forEach((id, i) => {
+        const source = document.getElementById(id);
+        if (!source) return;
+
+        const pane = document.createElement("div");
+        pane.className = "slide-pane";
+        pane.setAttribute("data-slide-id", id);
+        pane.setAttribute("aria-label", SLIDE_TITLES[id] || id);
+
+        const clone = source.cloneNode(true);
+        clone.removeAttribute("id");
+        pane.appendChild(clone);
+        slidesTrack.appendChild(pane);
+        slideClones.push(pane);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "slides-dot" + (i === 0 ? " active" : "");
+        dot.setAttribute("aria-label", "Slide " + (i + 1) + ": " + (SLIDE_TITLES[id] || id));
+        dot.addEventListener("click", () => goSlide(i));
+        slidesDots.appendChild(dot);
+      });
+    }
+
+    function updateSlidesUI() {
+      const total = slideClones.length;
+      slidesTrack.style.transform = "translateX(-" + slideIndex * 100 + "%)";
+      slidesTitle.textContent = SLIDE_TITLES[SLIDE_IDS[slideIndex]] || "";
+      slidesCounter.textContent = (slideIndex + 1) + " / " + total;
+      btnPrev.disabled = slideIndex === 0;
+      btnNext.disabled = false;
+      btnNext.textContent = slideIndex >= total - 1 ? "Encerrar ✓" : "Próximo →";
+
+      slidesDots.querySelectorAll(".slides-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === slideIndex);
+      });
+
+      const pane = slideClones[slideIndex];
+      if (pane) pane.scrollTop = 0;
+    }
+
+    function goSlide(index) {
+      slideIndex = Math.max(0, Math.min(index, slideClones.length - 1));
+      updateSlidesUI();
+    }
+
+    function nextSlide() {
+      if (slideIndex < slideClones.length - 1) goSlide(slideIndex + 1);
+      else exitSlides();
+    }
+
+    function prevSlide() {
+      if (slideIndex > 0) goSlide(slideIndex - 1);
+    }
+
+    function enterSlides(startIndex) {
+      buildSlides();
+      const hash = location.hash.replace("#", "");
+      const fromHash = SLIDE_IDS.indexOf(hash);
+      slideIndex = typeof startIndex === "number"
+        ? startIndex
+        : fromHash >= 0 ? fromHash : 0;
+
+      document.body.classList.add("slides-mode");
+      slidesDeck.setAttribute("aria-hidden", "false");
+      updateSlidesUI();
+    }
+
+    function exitSlides() {
+      document.body.classList.remove("slides-mode");
+      slidesDeck.setAttribute("aria-hidden", "true");
+      const id = SLIDE_IDS[slideIndex];
+      if (id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    btnToggle.addEventListener("click", () => enterSlides(0));
+    btnIniciar.addEventListener("click", () => enterSlides(0));
+    btnExit.addEventListener("click", exitSlides);
+    btnPrev.addEventListener("click", prevSlide);
+    btnNext.addEventListener("click", nextSlide);
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.body.classList.contains("slides-mode")) return;
+
+      if (e.key === "Escape") { e.preventDefault(); exitSlides(); return; }
+      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " " || e.key === "PageDown") {
+        e.preventDefault();
+        nextSlide();
+        return;
+      }
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        prevSlide();
+        return;
+      }
+      if (e.key === "Home") { e.preventDefault(); goSlide(0); return; }
+      if (e.key === "End") { e.preventDefault(); goSlide(slideClones.length - 1); }
+    });
+  </script>
+</body>
+</html>
